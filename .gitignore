@@ -1,0 +1,14 @@
+/build/
+/bin/
+/obj/
+/.vs/
+/.dotnet/
+/.nuget/
+*.user
+*.suo
+*.log
+*.csv
+*.etl
+*.zip
+recovery.xml
+preview.png
