@@ -1,0 +1,31 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build x64
+        shell: pwsh
+        run: ./build.ps1
+      - name: Run offline logic tests
+        shell: pwsh
+        run: ./build/Check.exe
+      - name: Upload build
+        uses: actions/upload-artifact@v6
+        with:
+          name: QingXing-win-x64
+          path: |
+            build/QingXing.exe
+            LICENSE
+            README.md
